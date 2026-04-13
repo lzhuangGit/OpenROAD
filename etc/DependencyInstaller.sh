@@ -872,10 +872,15 @@ _install_rhel_packages() {
         autoconf automake clang clang-devel gcc gcc-c++ gdb git glibc-devel \
         bzip2-devel libffi-devel libtool llvm llvm-devel llvm-libs make \
         pcre2-devel pkg-config pkgconf pkgconf-m4 pkgconf-pkg-config python3 \
-        python3-devel python3-pip python3-click qt5-qtbase-devel qt5-qtcharts-devel \
-        qt5-qtimageformats readline tcl-devel tcl-tclreadline \
+        python3-devel python3-pip python3-click readline tcl-devel tcl-tclreadline \
         tcl-tclreadline-devel tcl-thread-devel tcllib wget yaml-cpp-devel \
         zlib-devel tzdata redhat-rpm-config rpm-build
+
+    # Try to install Qt5 packages (optional for GUI support)
+    # These may not be available in all RHEL variants (e.g., UBI images)
+    if ! yum -y install qt5-qtbase-devel qt5-qtcharts-devel qt5-qtimageformats &> /dev/null; then
+        log "Qt5 packages not available - GUI features will be disabled"
+    fi
 
     if [[ "${rhel_version}" == "8" ]]; then
         local python_version="3.12"
