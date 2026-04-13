@@ -866,7 +866,7 @@ _install_ubuntu_packages() {
 _install_rhel_packages() {
     log "Install rhel base packages using yum (-base or -all)"
     local rhel_version=$1
-    _execute "Updating packages..." yum -y update
+    _execute "Updating packages..." yum -y update --allowerasing
     _execute "Installing EPEL release..." yum -y install "https://dl.fedoraproject.org/pub/epel/epel-release-latest-${rhel_version}.noarch.rpm"
     _execute "Installing base packages..." yum -y install \
         autoconf automake clang clang-devel gcc gcc-c++ gdb git glibc-devel \
